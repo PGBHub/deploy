@@ -59,7 +59,7 @@ test('run: requests two tokens, encrypts locally, sends names only, never the va
   const env = {
     INPUT_PROJECT: 'my-proj', INPUT_CONTAINER: 'web', INPUT_ENV: 'SECRET_A', INPUT_REDEPLOY: 'true',
     'INPUT_DRY-RUN': 'false', 'INPUT_REMOVE-UNLISTED': 'true', 'INPUT_API-URL': 'https://console.example',
-    SECRET_A: 'sk_live_supersecret', ACTIONS_ID_TOKEN_REQUEST_URL: 'https://oidc.example/token?x=1', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'rt',
+    SECRET_A: 'fake-test-value-123', ACTIONS_ID_TOKEN_REQUEST_URL: 'https://oidc.example/token?x=1', ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'rt',
   };
   const { r, out } = await captureStdout(() => a.run(env, gh.fetchFn));
   assert.strictEqual(r.build_id, 'b1');
@@ -68,14 +68,14 @@ test('run: requests two tokens, encrypts locally, sends names only, never the va
   assert.strictEqual(body.redeploy, true);
   assert.strictEqual(body.remove_unlisted, true);
   assert.strictEqual(body.dry_run, false);
-  assert.ok(!post.opts.body.includes('sk_live_supersecret'));
+  assert.ok(!post.opts.body.includes('fake-test-value-123'));
   assert.strictEqual(post.opts.headers.Authorization.startsWith('Bearer h.'), true);
   const plain = JSON.parse(a.decryptPayload(gh.kp.privateKey, body.payload, 'prj_9', 'jti-2'));
-  assert.deepStrictEqual(plain, { env: { SECRET_A: 'sk_live_supersecret' } });
-  assert.ok(out.includes('::add-mask::sk_live_supersecret'));
-  assert.ok(out.indexOf('::add-mask::sk_live_supersecret') < out.indexOf('Syncing'));
+  assert.deepStrictEqual(plain, { env: { SECRET_A: 'fake-test-value-123' } });
+  assert.ok(out.includes('::add-mask::fake-test-value-123'));
+  assert.ok(out.indexOf('::add-mask::fake-test-value-123') < out.indexOf('Syncing'));
   assert.ok(out.includes('SECRET_A'));
-  assert.ok(!out.split('::add-mask::sk_live_supersecret').join('').includes('sk_live_supersecret'));
+  assert.ok(!out.split('::add-mask::fake-test-value-123').join('').includes('fake-test-value-123'));
   const tokenCalls = gh.calls.filter((c) => c.url.includes('oidc.example'));
   assert.strictEqual(tokenCalls.length, 2);
   assert.ok(tokenCalls[0].url.includes('audience=pgbhub'));

@@ -37,5 +37,5 @@ outputs:
   build-id:
     description: 'The build started by redeploy, if any.'
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
