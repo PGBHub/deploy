@@ -1,0 +1,41 @@
+name: 'PGB Deploy'
+description: 'Sync GitHub secrets into a PGB container environment (encrypted in the runner, GitHub OIDC, no long-lived token) and optionally redeploy.'
+author: 'PGB'
+branding:
+  icon: 'upload-cloud'
+  color: 'green'
+inputs:
+  project:
+    description: 'PGB project slug or id.'
+    required: true
+  container:
+    description: 'Container name or id inside the project.'
+    required: true
+  env:
+    description: |
+      Variables to sync, one per line. Either a bare NAME (the value is read from the step env, e.g. env: DATABASE_URL: ${{ secrets.DATABASE_URL }})
+      or NAME=value. Only the names you list are sent.
+    required: false
+    default: ''
+  redeploy:
+    description: 'Start a redeploy after syncing (true/false).'
+    required: false
+    default: 'false'
+  dry-run:
+    description: 'Only show which variable names would change (true/false).'
+    required: false
+    default: 'false'
+  remove-unlisted:
+    description: 'Also remove container variables that are not in the list (true/false). Off by default.'
+    required: false
+    default: 'false'
+  api-url:
+    description: 'PGB Console base URL.'
+    required: false
+    default: 'https://console.pgbhub.com'
+outputs:
+  build-id:
+    description: 'The build started by redeploy, if any.'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

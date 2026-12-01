@@ -1,0 +1,8 @@
+{
+  "name": "pgbhub-deploy-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PGB Deploy GitHub Action (no dependencies; dist/index.js is the source)",
+  "scripts": { "test": "node --test test/*.test.js" },
+  "license": "MIT"
+}
